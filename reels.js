@@ -1,14 +1,17 @@
 'use strict'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const copy={
- site:'澳門酒店 · 社媒作品|澳门酒店 · 社媒作品|Macau Hotels · Social Stories',
+ site:'澳門酒店 · 影像作品|澳门酒店 · 影像作品|Macau Hotel Stories',
  name:'澳門新濠影滙<br>W 酒店|澳门新濠影汇<br>W 酒店|W Macau<br>Studio City',
- films:'社媒作品|社媒作品|Social stories',watch:'播放精選|播放精选|Play reel',
+ films:'瀏覽作品|浏览作品|View work',watch:'播放精選|播放精选|Play reel',
  open:'查看原帖|查看原帖|View post',next:'下一項|下一项|Next',prev:'上一項|上一项|Previous',
  close:'關閉|关闭|Close',back:'回到頂部|回到顶部|Back to top',
- wShort:'W 酒店|W 酒店|W Macau',tShort:'古堡酒店|古堡酒店|São Tiago',aShort:'澳門航空|澳门航空|Air Macau',
- wFilms:'W 酒店 · 社媒短片|W 酒店 · 社媒短片|Social films',
- wPhotos:'W 酒店 · 社媒圖文|W 酒店 · 社媒图文|Photo stories',
+ wShort:'W 社媒|W 社媒|W Social',worksShort:'W 影像|W 影像|W Gallery',tShort:'古堡酒店|古堡酒店|São Tiago',aShort:'澳門航空|澳门航空|Air Macau',
+ wFilms:'W 酒店 · 原作與發布|W 酒店 · 原作与发布|Originals & social posts',
+ original:'原版影片|原版影片|Original film',image:'攝影原作|摄影原作|Original photo',capture:'發布截圖|发布截图|Post screenshot',
+ goto:'前往|前往|View on',platformCut:'播放發布版|播放发布版|Play posted edit',
+ show:'查看大圖|查看大图|Open image',fullFilm:'完整影片|完整影片|Full film',
+ wPhotos:'W 酒店 · 影片與攝影|W 酒店 · 影片与摄影|Film & photography',
  tiago:'澳門聖地牙哥<br>古堡酒店|澳门圣地牙哥<br>古堡酒店|Social films',
  air:'澳門航空 · 酒店禮遇系列|澳门航空 · 酒店礼遇系列|Hotel & resort privileges',
  photo:'張|张|photos',edited:'編輯於 |编辑于 |Edited ',
@@ -29,7 +32,9 @@ const wFilms=[
  film('wow','Extreme WOW · 入住體驗|Extreme WOW · 入住体验|A stay in the Extreme WOW Suite','00:23','社媒製作版|社媒制作版|Social edit')
 ]
 const stories=[
- story('wet','年末假期 · 泳池與套房|年末假期 · 泳池与套房|A winter escape · Pool and suite',['pool','read','window'],red('67371f78000000003c019012'),'2024.11.18',true),
+ story('wet','年末假期 · 泳池|年末假期 · 泳池|Winter escape · Pool',['pool'],red('67371f78000000003c019012'),'2024.11.18',true),
+ story('read','年末假期 · 套房閱讀|年末假期 · 套房阅读|Winter escape · In the suite',['read'],red('67371f78000000003c019012'),'2024.11.18',true),
+ story('suite-window','年末假期 · 窗前早餐|年末假期 · 窗前早餐|Winter escape · By the window',['window'],red('67371f78000000003c019012'),'2024.11.18',true),
  story('dining','餐廳 · 海鮮自助餐|餐厅 · 海鲜自助餐|Dining · Seafood buffet',['w-08'],red('660f6c51000000000401a733'),'2024.04.24',true),
  story('morning','假日 · 窗邊晨光|假日 · 窗边晨光|Morning by the window',['window'],red('6817798c0000000021019687'),'2025.05.14',true),
  story('robe','客房 · 浴袍細節|客房 · 浴袍细节|In the room · Bathrobe',['w-07'],ig('p/C5nfgANpaNP'),'2024.04.11'),
@@ -37,6 +42,27 @@ const stories=[
  story('lounge','潮堂 · 酒廊|潮堂 · 酒廊|Living Room · Lounge',['w-19'],ig('p/Cx7p9PkSoLK'),'2023.10.03'),
  story('coffee','冰滴咖啡 · 光影|冰滴咖啡 · 光影|Cold drip · Light and shadow',['w-20'],ig('p/Cxg977KAJgA'),'2023.09.23')
 ]
+const cases=wFilms.slice(0,5).concat(stories)
+const cuts={'spa-ig':['spa-cut','00:41'],spa:['spa-cut','00:41'],diva:['diva-cut','00:34'],breakfast:['breakfast-cut','00:25'],champagne:['champagne-cut','00:14']}
+const proofNames={wet:'pool',morning:'window'}
+const proof=x=>'assets/posts/'+(proofNames[x.id]||x.id)+'.jpg'
+const frame=x=>'assets/photo/'+x.cover
+const source=x=>x.photos?frame(x):'assets/film/'+(cuts[x.id]?.[0]||x.id)+'.mp4'
+const released=x=>'assets/film/'+x.id+'.mp4'
+const showcase=[wFilms[5]]
+const sets={"suite": ["scene-16", "scene-17", "scene-18", "scene-19"], "room": ["w-03", "w-09", "w-10", "scene-26", "scene-43", "scene-45", "scene-48"], "living": ["w-02", "w-13", "w-18", "scene-20", "scene-24", "scene-28", "scene-41"], "dine": ["scene-37", "w-01", "scene-35", "scene-22", "w-04", "w-12", "w-11"], "sip": ["w-05", "w-14", "w-06", "scene-40", "scene-33", "scene-32", "w-16", "w-17", "w-15"], "swim": ["scene-12", "scene-13", "scene-15"], "cover": ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05", "scene-06"]}
+const albums=[
+ ['suite','Extreme WOW · 套房全景|Extreme WOW · 套房全景|Extreme WOW Suite','空間攝影|空间摄影|Interiors'],
+ ['room','客房與陳設|客房与陈设|Inside the room','空間攝影|空间摄影|Interiors'],
+ ['living','潮堂與光影|潮堂与光影|Living Room · Light and shadow','空間攝影|空间摄影|Interiors'],
+ ['dine','餐廳與餐桌|餐厅与餐桌|Dining rooms & tables','餐飲攝影|餐饮摄影|Dining'],
+ ['sip','酒水與迷你吧|酒水与迷你吧|Drinks & minibar','餐飲攝影|餐饮摄影|Dining'],
+ ['swim','泳池與度假時光|泳池与度假时光|Poolside moments','人物攝影|人物摄影|Portraits'],
+ ['cover','嬅與津津 · 餐桌人像|嬅与津津 · 餐桌人像|DIVA & Hawker Hawker · Portraits','餐飲攝影|餐饮摄影|Dining'],
+].map(([id,title,label])=>{
+ const photos=sets[id].map(k=>k+'.jpg')
+ return {id,title,label,photos,cover:photos[0]}
+})
 const feed='信息流短片|信息流短片|Social film'
 const tiago=[
  film('garden','濠江暮色|濠江暮色|Dusk over the harbour','00:26',feed),
@@ -70,30 +96,37 @@ const dlg=$('dialog'),video=$('video'),full=$('#full')
 const stop=()=>{if(video.hasAttribute('src')){video.pause();video.removeAttribute('src');video.load()}}
 function play(i){
  cur=i
- const {item:x,page}=queue[i]
+ const {item:x,page,mode}=queue[i]
  stop()
- const photo=!!x.photos
+ const photo=!!x.photos||mode==='proof'
  video.hidden=photo
  full.hidden=!photo
  dlg.classList.toggle('image-view',photo)
+ const link=$('#post')
+ link.hidden=!x.post
+ if(x.post){link.href=x.post;link.textContent=w('goto')+' '+label(x)+' ↗'}
+ const direct=$('#direct')
+ direct.textContent=(photo?w('show'):w('fullFilm'))+' ↗'
  $('#now').textContent=tr(x.title)
- const number=photo&&x.photos.length>1?(page+1)+' / '+x.photos.length:''
- $('#version').textContent=[label(x),date(x),number].filter(Boolean).join('　·　')
+ const number=photo&&x.photos?.length>1?(page+1)+' / '+x.photos.length:''
+ $('#version').textContent=[x.post?(mode==='proof'?w('capture'):mode==='posted'?label(x):w(photo?'image':'original')):label(x),number].filter(Boolean).join('　·　')
  if(photo){
   full.alt=tr(x.title)+' '+number
-  full.src='assets/photo/'+x.photos[page]+'.jpg'
+  full.src=mode==='proof'?proof(x):x.post?frame(x):'assets/photo/'+x.photos[page]
+  direct.href=full.src
  }else{
   full.removeAttribute('src')
   video.poster='assets/photo/'+x.cover
-  video.src='assets/film/'+x.id+'.mp4'
+  video.src=mode==='posted'?released(x):source(x)
+  direct.href=video.src
   video.setAttribute('aria-label',tr(x.title))
  }
  if(!dlg.open){from=document.activeElement;dlg.showModal()}
  for(let b of [$('#next'),$('#prev')])b.style.visibility=queue.length<2?'hidden':'visible'
  if(!photo)video.play().catch(()=>{})
 }
-function openGroup(items,selected){
- queue=items.flatMap(item=>(item.photos||[null]).map((_,page)=>({item,page})))
+function openGroup(items,selected,mode='source'){
+ queue=items.flatMap(item=>(item.photos||[null]).map((_,page)=>({item,page,mode})))
  play(queue.findIndex(entry=>entry.item===selected))
 }
 function move(d){play((cur+d+queue.length)%queue.length)}
@@ -105,14 +138,29 @@ function render(target,items){
   const link=x.post?'<a class="text-link" href="'+x.post+'" rel="noreferrer" target="_blank" aria-label="'+w('open')+' · '+tr(x.title)+' · '+label(x)+'">'+w('open')+' ↗</a>':''
   return '<article data-id="'+x.id+'"><button class="play" aria-haspopup="dialog"><span class="cover"><img loading="lazy" alt="" src="assets/photo/'+x.cover+'">'+(n?'':'<i></i>')+(count?'<span class="count">'+count+'</span>':'')+'</span><span class="meta"><span>'+label(x)+'</span>'+(date(x)?'<span>'+date(x)+'</span>':'')+'</span><h3>'+tr(x.title)+'</h3></button>'+link+'</article>'
  }).join('')
- parent.querySelectorAll('.play').forEach((b,j)=>b.onclick=()=>openGroup(items,items[j]))
+ parent.querySelectorAll('.play').forEach((b,j)=>b.onclick=()=>openGroup(items.filter(x=>!!x.photos===!!items[j].photos),items[j]))
 }
+const filters=platforms.concat(['短片|短片|Films','圖文|图文|Photos'])
 function wGroup(){
- $('.filters').innerHTML=platforms.map((t,i)=>'<button aria-pressed="'+(i===filter)+'">'+tr(t)+'</button>').join('')
+ $('.filters').innerHTML=filters.map((t,i)=>'<button aria-pressed="'+(i===filter)+'">'+tr(t)+'</button>').join('')
  all('.filters button').forEach((b,i)=>b.onclick=()=>{filter=i;wGroup();all('.filters button')[i].focus({preventScroll:true})})
- const keep=x=>!filter||channel(x)===filter
- render('#grid',wFilms.filter(keep))
- render('#stills',stories.filter(keep))
+ const selection=cases.filter(x=>!filter||channel(x)===filter||(filter===3&&!x.photos)||(filter===4&&x.photos))
+ $('#pairs').innerHTML=selection.map(x=>{
+  const title=tr(x.title),original=w(x.photos?'image':'original'),site=label(x)
+  const stamp=x.photos?'':'<i></i><span class="count">'+cuts[x.id][1]+'</span>'
+  const posted=x.photos?'':'<button class="text-link posted">'+w('platformCut')+'</button>'
+  return '<article class="pair'+(x.photos?' still':'')+'" data-id="'+x.id+'"><div class="pair-meta"><h3>'+title+'</h3><span>'+date(x)+'</span></div>'+
+   '<div class="duo"><button class="original" aria-haspopup="dialog" aria-label="'+original+' · '+title+'"><span>'+original+'</span><span class="visual"><img loading="lazy" src="'+frame(x)+'" alt="'+title+'">'+stamp+'</span></button>'+
+   '<button class="proof" aria-haspopup="dialog" aria-label="'+site+' · '+w('capture')+'"><span>'+site+' · '+w('capture')+' ↗</span><span class="visual"><img loading="lazy" src="'+proof(x)+'" alt="'+title+' · '+site+'"></span></button></div>'+
+   '<div class="actions"><a class="text-link asset" target="_blank" rel="noreferrer" href="'+source(x)+'">'+w(x.photos?'show':'fullFilm')+' ↗</a>'+posted+
+   '<a class="platform" href="'+x.post+'" target="_blank" rel="noreferrer">'+w('goto')+' '+site+' ↗</a></div></article>'
+ }).join('')
+ all('.pair').forEach((a,i)=>{
+  a.querySelector('.original').onclick=()=>openGroup(selection,selection[i])
+  a.querySelector('.proof').onclick=()=>openGroup(selection,selection[i],'proof')
+  const btn=a.querySelector('.posted')
+  if(btn)btn.onclick=()=>openGroup(selection.filter(x=>!x.photos),selection[i],'posted')
+ })
 }
 function draw(){
  document.documentElement.lang=['zh-Hant','zh-Hans','en'][lang]
@@ -121,6 +169,7 @@ function draw(){
  all('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',lang===i);b.onclick=()=>{lang=i;draw()}})
  for(let k of ['close','prev','next'])$('#'+k).setAttribute('aria-label',w(k))
  wGroup()
+ render('#albums',showcase.concat(albums))
  render('#terrace',tiago)
  render('#offers',air)
 }
@@ -140,7 +189,7 @@ full.ontouchend=e=>{
 }
 function head(){
  $('.site-header').classList.toggle('is-scrolled',scrollY>35)
- const current=['#air','#tiago','#films'].find(id=>$(id).getBoundingClientRect().top<innerHeight*.38)
+ const current=['#air','#tiago','#works','#films'].find(id=>$(id).getBoundingClientRect().top<innerHeight*.38)
  all('.jump a').forEach(a=>a.setAttribute('aria-current',a.hash===current?'location':'false'))
 }
 addEventListener('scroll',head,{passive:true});draw();head()
