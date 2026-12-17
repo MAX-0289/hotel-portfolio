@@ -4,6 +4,7 @@ const copy={
  site:'澳門酒店 · 影像作品|澳门酒店 · 影像作品|Macau Hotel Stories',
  name:'澳門新濠影滙<br>W 酒店|澳门新濠影汇<br>W 酒店|W Macau<br>Studio City',
  films:'瀏覽作品|浏览作品|View work',watch:'播放精選|播放精选|Play reel',
+ retry:'重新播放|重新播放|Try again',
  open:'查看原帖|查看原帖|View post',next:'下一項|下一项|Next',prev:'上一項|上一项|Previous',
  close:'關閉|关闭|Close',back:'回到頂部|回到顶部|Back to top',
  wShort:'W 社媒|W 社媒|W Social',worksShort:'W 影像|W 影像|W Gallery',tShort:'古堡酒店|古堡酒店|São Tiago',aShort:'澳門航空|澳门航空|Air Macau',
@@ -47,8 +48,16 @@ const cuts={'spa-ig':['spa-cut','00:41'],spa:['spa-cut','00:41'],diva:['diva-cut
 const proofNames={wet:'pool',morning:'window'}
 const proof=x=>'assets/posts/'+(proofNames[x.id]||x.id)+'.jpg'
 const frame=x=>'assets/photo/'+x.cover
-const source=x=>x.photos?frame(x):'assets/film/'+(cuts[x.id]?.[0]||x.id)+'.mp4'
-const released=x=>'assets/film/'+x.id+'.mp4'
+const phone=new Set(['social','spa-cut','champagne-cut','suites','wow'])
+const pins={film:'c1daa81934e8f9e407d14c4e308d8a3ff8625916',mobile:'214390a78d3e75972bd71537b80d0aabf4b7471f'}
+const locationFor=id=>phone.has(id)?'mobile':'film'
+function movie(id){
+ if(location.protocol==='file:'||['127.0.0.1','localhost'].includes(location.hostname))return 'assets/film/'+id+'.mp4'
+ const dir=locationFor(id)
+ return 'https://cdn.jsdelivr.net/gh/MAX-0289/hotel-portfolio@'+pins[dir]+'/assets/'+dir+'/'+id+'.mp4'
+}
+const source=x=>x.photos?frame(x):movie(cuts[x.id]?.[0]||x.id)
+const released=x=>movie(x.id)
 const showcase=[wFilms[5]]
 const sets={"suite": ["scene-16", "scene-17", "scene-18", "scene-19"], "room": ["w-03", "w-09", "w-10", "scene-26", "scene-43", "scene-45", "scene-48"], "living": ["w-02", "w-13", "w-18", "scene-20", "scene-24", "scene-28", "scene-41"], "dine": ["scene-37", "w-01", "scene-35", "scene-22", "w-04", "w-12", "w-11"], "sip": ["w-05", "w-14", "w-06", "scene-40", "scene-33", "scene-32", "w-16", "w-17", "w-15"], "swim": ["scene-12", "scene-13", "scene-15"], "cover": ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05", "scene-06"]}
 const albums=[
@@ -93,7 +102,40 @@ const channel=x=>!x.post?0:x.post.includes('instagram.com')?1:2
 const label=x=>tr(channel(x)?platforms[channel(x)]:x.label)
 const date=x=>x.date?(x.edited?w('edited'):'')+x.date:''
 const dlg=$('dialog'),video=$('video'),full=$('#full')
-const stop=()=>{if(video.hasAttribute('src')){video.pause();video.removeAttribute('src');video.load()}}
+const retry=$('#retry')
+let timer,active=0
+function startMovie(url){
+ const key=++active
+ const choices=[...new Set([url,url.replace('cdn.jsdelivr.net','fastly.jsdelivr.net'),url.replace('cdn.jsdelivr.net','testingcf.jsdelivr.net')])]
+ let index=0,resume=0
+ const cancel=()=>clearTimeout(timer)
+ function start(){
+  cancel()
+  retry.hidden=true
+  const n=index++
+  function fallback(){
+   if(key!==active||n!==index-1)return
+   cancel()
+   resume=video.currentTime||resume
+   if(index<choices.length){start();return}
+   retry.hidden=false
+   retry.textContent=w('retry')
+   retry.onclick=()=>startMovie(url)
+  }
+  function watch(){cancel();timer=setTimeout(()=>{if(!video.paused&&video.readyState<3)fallback()},13000)}
+  video.onerror=fallback
+  video.onwaiting=watch
+  video.onplaying=video.onpause=cancel
+  video.onloadedmetadata=()=>{if(resume>0&&video.duration>resume)video.currentTime=resume}
+  $('#direct').href=video.src=choices[n]
+  watch()
+  video.play().catch(err=>{if(key===active&&n===index-1&&err.name==='NotAllowedError'){cancel();retry.hidden=false;retry.textContent=w('retry');retry.onclick=()=>{retry.hidden=true;video.play().catch(fallback)}}})
+ }
+ start()
+}
+const stop=()=>{active++;clearTimeout(timer);retry.hidden=true
+ video.onerror=video.onwaiting=video.onplaying=video.onpause=video.onloadedmetadata=null
+ if(video.hasAttribute('src')){video.pause();video.removeAttribute('src');video.load()}}
 function play(i){
  cur=i
  const {item:x,page,mode}=queue[i]
@@ -117,13 +159,11 @@ function play(i){
  }else{
   full.removeAttribute('src')
   video.poster='assets/photo/'+x.cover
-  video.src=mode==='posted'?released(x):source(x)
-  direct.href=video.src
   video.setAttribute('aria-label',tr(x.title))
  }
  if(!dlg.open){from=document.activeElement;dlg.showModal()}
  for(let b of [$('#next'),$('#prev')])b.style.visibility=queue.length<2?'hidden':'visible'
- if(!photo)video.play().catch(()=>{})
+ if(!photo)startMovie(mode==='posted'?released(x):source(x))
 }
 function openGroup(items,selected,mode='source'){
  queue=items.flatMap(item=>(item.photos||[null]).map((_,page)=>({item,page,mode})))
