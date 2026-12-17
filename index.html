@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090a09">
-<title>澳門新濠影滙 W 酒店 · Social Films</title>
+<title>澳門酒店 · 社媒作品</title>
 <link rel="preload" as="image" href="assets/photo/entrance.jpg">
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="reels.css?v=3">
-<script defer src="reels.js?v=3"></script>
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="reels.css?v=4">
+<script defer src="reels.js?v=4"></script>
 </head>
 <body class="cinema-home">
 <header class="site-header">
-<a class="brand" href="#top"><strong>W Macau <span>– Studio City</span></strong></a>
+<a class="brand" href="#top"><strong>Macau <span>Hotel Stories</span></strong></a>
+<div class="jump"><a href="#films" data-copy="wShort">W 酒店</a><a href="#tiago" data-copy="tShort">古堡酒店</a><a href="#air" data-copy="aShort">澳門航空</a></div>
 <nav aria-label="Language"><button lang="zh-Hant" aria-pressed="true">繁</button><button lang="zh-Hans" aria-pressed="false">简</button><button lang="en" aria-pressed="false">EN</button></nav>
 </header>
 <main id="top">
@@ -20,9 +21,26 @@
 <div class="eyebrow">Social Showreel</div>
 <h1 data-copy="name">澳門新濠影滙<br>W 酒店</h1>
 <div class="intro"><button class="pill-btn pill-btn-ivory" id="watch"><i></i><span data-copy="watch">播放精選</span>　00:19</button>
-<a href="#films" class="text-link"><span data-copy="films">社媒短片</span> ↓</a></div></div>
+<a href="#films" class="text-link"><span data-copy="films">社媒作品</span> ↓</a></div></div>
 </section>
-<section class="collection" id="films"><div class="bar"><div><div class="eyebrow">Social Films</div><h2 data-copy="films">社媒短片</h2></div><div class="filters"></div></div>
-<div id="grid"></div></section></main>
-<dialog aria-labelledby="now"><div class="player"><div class="line"><strong id="now"></strong><button id="close" aria-label="關閉">×</button></div><video playsinline controls preload="none"></video><div class="line"><button id="prev">←</button><span id="version"></span><button id="next">→</button></div></div></dialog>
+<section class="collection" id="films">
+<div class="wrap">
+<div class="bar"><div><div class="eyebrow">W Macau – Studio City</div><h2 data-copy="wFilms">W 酒店 · 社媒短片</h2></div><div class="filters"></div></div>
+<div id="grid" class="tiles"></div>
+<div id="photos" class="bar"><div><div class="eyebrow">W Macau – Studio City</div><h2 data-copy="wPhotos">W 酒店 · 社媒圖文</h2></div></div>
+<div id="stills" class="tiles"></div>
+</div></section>
+<section class="collection night" id="tiago">
+<div class="wrap feature">
+<div class="bar"><div><div class="eyebrow">Pousada de São Tiago</div><h2 data-copy="tiago">澳門聖地牙哥<br>古堡酒店</h2></div></div>
+<div id="terrace" class="tiles"></div>
+</div></section>
+<section class="collection" id="air">
+<div class="wrap">
+<div class="bar"><div><div class="eyebrow">Air Macau</div><h2 data-copy="air">澳門航空 · 酒店禮遇系列</h2></div><a href="#top" class="text-link"><span data-copy="back">回到頂部</span> ↑</a></div>
+<div id="offers" class="tiles"></div>
+</div></section></main>
+<dialog aria-labelledby="now"><div class="player"><div class="line"><strong id="now"></strong><button id="close" aria-label="關閉">×</button></div>
+<video playsinline controls preload="none" hidden></video><img id="full" alt="" hidden>
+<div class="line"><button id="prev">←</button><span id="version" aria-live="polite"></span><button id="next">→</button></div></div></dialog>
 </body></html>
