@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090a09">
+<title>酒店作品 · Hotel Portfolio</title>
+<link rel="preload" as="image" href="./assets/photo/w-macau-window-lounge.webp" media="(min-width:651px)">
+<link rel="preload" as="image" href="./assets/photo/w-hotel-mobile.webp" media="(max-width:650px)">
+<link rel="stylesheet" href="./type.css"><link rel="stylesheet" href="./gallery.css">
+<script defer src="./works.js"></script><script defer src="./gallery.js"></script>
+</head>
+<body class="cinema-home">
+<header class="site-header">
+<a href="#top" class="brand"><strong>Hotel <span>Portfolio</span></strong></a>
+<nav class="primary-nav"><a href="#projects" data-i="index">客戶索引</a><a href="#films" data-i="film">影片</a><a href="#photos" data-i="photo">攝影</a></nav>
+<div class="languages"><button lang="zh-Hant" aria-pressed="true">繁</button><button lang="zh-Hans" aria-pressed="false">简</button><button lang="en" aria-pressed="false">EN</button></div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="hero-slides"><div class="hero-slide is-active"><picture><source media="(max-width:650px)" srcset="./assets/photo/w-hotel-mobile.webp"><img fetchpriority="high" src="./assets/photo/w-macau-window-lounge.webp" alt="Extreme WOW Suite"></picture></div></div>
+<div class="hero-scrim"></div><div class="hero-brackets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="hero-inner">
+<div class="hero-content">
+<span class="eyebrow hero-eyebrow">W Macau – Studio City</span><h1>澳門新濠影滙 W 酒店</h1>
+<p class="hero-subtitle">Extreme WOW 套房、餐飲及水療體驗</p>
+<div class="hero-actions"><a class="pill-btn pill-btn-ivory" href="#case/w"><span data-i="open">瀏覽作品</span> <span>↗</span></a><a class="pill-btn pill-btn-glass" href="#projects"><span data-i="index">客戶索引</span> <span>↓</span></a></div>
+</div>
+<div class="hero-footer"><span class="hero-slide-caption"></span><div class="hero-slide-controls"><button class="auto"></button><div class="hero-dots"></div></div></div>
+</div>
+</section>
+<section class="selected-work-band" id="projects"><div class="selected-work-inner">
+<div class="section-head-light"><div><span class="eyebrow">Portfolio</span><h2 data-i="index">客戶索引</h2></div><div class="work-filters"></div></div>
+<div class="case-layout"><div class="case-visual">
+<div class="case-stage"><a class="case-rotator"><div class="case-face"><img alt=""></div><div class="case-face case-back"><img alt=""></div></a><button class="flip-button"><span>⟲</span><span data-i="flip">翻面</span></button></div>
+<div class="case-copy"><p class="eyebrow"></p><h3></h3><p class="synopsis"></p><a class="case-link text-link"><span data-i="open">瀏覽作品</span> ↗</a></div>
+</div><div><div class="case-index-header"><span data-i="client">客戶</span><span id="counter"></span></div><ul class="case-index"></ul></div></div>
+</div></section>
+</main>
+<article hidden id="collection"></article>
+<dialog aria-label="作品"><div class="viewer"><div class="caption"></div><button class="close">×</button><button class="prev">←</button><div id="media"></div><button class="next">→</button><div class="count"></div></div></dialog>
+</body>
+</html>
