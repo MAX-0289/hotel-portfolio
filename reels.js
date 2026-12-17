@@ -9,6 +9,7 @@ const copy={
  close:'關閉|关闭|Close',back:'回到頂部|回到顶部|Back to top',
  wShort:'W 社媒|W 社媒|W Social',worksShort:'W 影像|W 影像|W Gallery',tShort:'古堡酒店|古堡酒店|São Tiago',aShort:'澳門航空|澳门航空|Air Macau',
  wFilms:'W 酒店 · 原作與發布|W 酒店 · 原作与发布|Originals & social posts',
+ published:'發布原片|发布原片|Published film',shot:'影片拍攝|影片拍摄|Cinematography',
  original:'原版影片|原版影片|Original film',image:'攝影原作|摄影原作|Original photo',capture:'發布截圖|发布截图|Post screenshot',
  goto:'前往|前往|View on',platformCut:'播放發布版|播放发布版|Play posted edit',
  show:'查看大圖|查看大图|Open image',fullFilm:'完整影片|完整影片|Full film',
@@ -43,18 +44,30 @@ const stories=[
  story('lounge','潮堂 · 酒廊|潮堂 · 酒廊|Living Room · Lounge',['w-19'],ig('p/Cx7p9PkSoLK'),'2023.10.03'),
  story('coffee','冰滴咖啡 · 光影|冰滴咖啡 · 光影|Cold drip · Light and shadow',['w-20'],ig('p/Cxg977KAJgA'),'2023.09.23')
 ]
-const cases=wFilms.slice(0,5).concat(stories)
+const added=[
+ ["w-175", "嬅 · 悅享滋味|嬅 · 悦享滋味|DIVA · Featured menu", "00:15", "67b9acfa000000002901f7bd", "2025.02.22"],
+ ["w-177", "Blind Tiger · 香檳海鮮塔|Blind Tiger · 香槟海鲜塔|Blind Tiger · Champagne & seafood", "00:18", "67aea7ba0000000029018f9d", "2025.02.14"],
+ ["w-180", "嬅 · 情人節晚餐|嬅 · 情人节晚餐|DIVA · Valentine’s dinner", "00:14", "67a56ab00000000029010fec", "2025.02.07"],
+ ["w-183", "津津 · 新春自助餐|津津 · 新春自助餐|Hawker Hawker · New Year buffet", "00:30", "6789ef0f0000000019015009", "2025.01.17"],
+ ["w-188", "嬅 · 新春團年宴|嬅 · 新春团年宴|DIVA · Reunion dinner", "00:32", "6784d432000000001703a490", "2025.01.13"],
+ ["w-195", "津津 · 節慶自助餐|津津 · 节庆自助餐|Hawker Hawker · Festive buffet", "00:22", "676512c1000000000b02241e", "2024.12.20"],
+ ["w-197", "聖誕 · 玩轉節日驚喜|圣诞 · 玩转节日惊喜|Christmas at W Macau", "01:17", "675bd58300000000010297f4", "2024.12.13"],
+ ["w-199", "嬅 · 冬日粵菜|嬅 · 冬日粤菜|DIVA · Winter flavours", "00:23", "6752d5d50000000006014f77", "2024.12.06"],
+ ["w-201", "Blind Tiger · 冬日特調|Blind Tiger · 冬日特调|Blind Tiger · Winter cocktails", "00:30", "67499aeb000000000202c01b", "2024.11.29"]
+].map(([id,title,time,post,date])=>({...film(id,title,time,'',undefined,red(post),date),clip:true}))
+const cases=[wFilms[0],added[0],wFilms[2],added[1],wFilms[3],added[2],wFilms[4],wFilms[1],...added.slice(3),...stories]
 const cuts={'spa-ig':['spa-cut','00:41'],spa:['spa-cut','00:41'],diva:['diva-cut','00:34'],breakfast:['breakfast-cut','00:25'],champagne:['champagne-cut','00:14']}
 const proofNames={wet:'pool',morning:'window'}
 const proof=x=>'assets/posts/'+(proofNames[x.id]||x.id)+'.jpg'
 const frame=x=>'assets/photo/'+x.cover
 const phone=new Set(['social','spa-cut','champagne-cut','suites','wow'])
-const pins={film:'c1daa81934e8f9e407d14c4e308d8a3ff8625916',mobile:'214390a78d3e75972bd71537b80d0aabf4b7471f'}
+const alternateOrigin='https://macau-hotel-stories.circlet-skyline-8f.chatgpt.site'
+const remoteFiles=new Set(['galaxy24','galaxy25','lisboeta24','sands','studio','fest'])
+const repository='https://raw.githubusercontent.com/MAX-0289/hotel-portfolio/c1daa81934e8f9e407d14c4e308d8a3ff8625916/assets/film/'
 const locationFor=id=>phone.has(id)?'mobile':'film'
 function movie(id){
- if(location.protocol==='file:'||['127.0.0.1','localhost'].includes(location.hostname))return 'assets/film/'+id+'.mp4'
- const dir=locationFor(id)
- return 'https://cdn.jsdelivr.net/gh/MAX-0289/hotel-portfolio@'+pins[dir]+'/assets/'+dir+'/'+id+'.mp4'
+ const dir=location.protocol==='file:'?'film':locationFor(id)
+ return 'assets/'+dir+'/'+id+'.mp4'
 }
 const source=x=>x.photos?frame(x):movie(cuts[x.id]?.[0]||x.id)
 const released=x=>movie(x.id)
@@ -102,38 +115,85 @@ const channel=x=>!x.post?0:x.post.includes('instagram.com')?1:2
 const label=x=>tr(channel(x)?platforms[channel(x)]:x.label)
 const date=x=>x.date?(x.edited?w('edited'):'')+x.date:''
 const dlg=$('dialog'),video=$('video'),full=$('#full')
-const retry=$('#retry')
-let timer,active=0
+const retry=$('#retry'),busy=$('#busy')
+let timer,active=0,mediaBlob,download
+function releaseMovie(){
+ clearTimeout(timer)
+ busy.hidden=true
+ if(download){download.abort();download=null}
+ if(mediaBlob){URL.revokeObjectURL(mediaBlob);mediaBlob=null}
+}
 function startMovie(url){
  const key=++active
- const choices=[...new Set([url,url.replace('cdn.jsdelivr.net','fastly.jsdelivr.net'),url.replace('cdn.jsdelivr.net','testingcf.jsdelivr.net')])]
+ releaseMovie()
+ const filename=url.split('/').pop(),id=filename.slice(0,-4)
+ const fromRepo=url.startsWith(repository)
+ const alternate=fromRepo||url.startsWith('assets/stream/')?
+  'https://max-0289.github.io/hotel-portfolio/assets/'+locationFor(id)+'/'+filename:
+  (remoteFiles.has(id)?repository:alternateOrigin+'/assets/stream/')+filename
+ const bufferFirst=fromRepo||url.startsWith('assets/stream/')&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const choices=location.protocol==='file:'?[url]:fromRepo?[url,alternate,url]:[url,url,alternate]
  let index=0,resume=0
  const cancel=()=>clearTimeout(timer)
- function start(){
+ async function start(){
   cancel()
-  retry.hidden=true
+  if(download){download.abort();download=null}
   const n=index++
+  const valid=()=>key===active&&n===index-1
+  retry.hidden=true
   function fallback(){
-   if(key!==active||n!==index-1)return
+   if(!valid())return
    cancel()
    resume=video.currentTime||resume
    if(index<choices.length){start();return}
+   video.onerror=video.onwaiting=null
+   busy.hidden=true
    retry.hidden=false
    retry.textContent=w('retry')
    retry.onclick=()=>startMovie(url)
   }
-  function watch(){cancel();timer=setTimeout(()=>{if(!video.paused&&video.readyState<3)fallback()},13000)}
+  function watch(){cancel();timer=setTimeout(()=>{if(!video.paused&&video.readyState<3)fallback()},16000)}
+  let src=choices[n]
+  busy.hidden=false
+  if(n===(bufferFirst?0:1)||src.startsWith(repository)){
+   // Some mobile players require byte ranges. A complete local blob is seekable.
+   video.onerror=video.onwaiting=video.onplaying=video.onpause=video.onloadedmetadata=null
+   download=new AbortController()
+   const abort=download
+   timer=setTimeout(()=>abort.abort(),35000)
+   try{
+    const r=await fetch(src,{signal:abort.signal})
+    if(!r.ok||(!src.startsWith(repository)&&!r.headers.get('content-type')?.startsWith('video/')))throw Error('media')
+    const raw=await r.blob()
+    if((await raw.slice(4,8).text())!=='ftyp')throw Error('mp4')
+    const data=raw.slice(0,raw.size,'video/mp4')
+    if(!valid())return
+    src=mediaBlob=URL.createObjectURL(data)
+    cancel()
+   }catch{fallback();return}
+  }
+  if(!valid())return
   video.onerror=fallback
   video.onwaiting=watch
-  video.onplaying=video.onpause=cancel
+  video.onplaying=video.onpause=()=>{cancel();busy.hidden=true}
   video.onloadedmetadata=()=>{if(resume>0&&video.duration>resume)video.currentTime=resume}
-  $('#direct').href=video.src=choices[n]
+  $('#direct').href=src.startsWith('blob:')?src:choices[n]
+  video.dataset.file=filename
+  video.src=src
   watch()
-  video.play().catch(err=>{if(key===active&&n===index-1&&err.name==='NotAllowedError'){cancel();retry.hidden=false;retry.textContent=w('retry');retry.onclick=()=>{retry.hidden=true;video.play().catch(fallback)}}})
+  video.play().catch(err=>{
+   if(!valid()||err.name==='AbortError')return
+   if(err.name!=='NotAllowedError'){fallback();return}
+   cancel()
+   busy.hidden=true
+   retry.hidden=false
+   retry.textContent=w('retry')
+   retry.onclick=()=>{retry.hidden=true;video.play().catch(fallback)}
+  })
  }
  start()
 }
-const stop=()=>{active++;clearTimeout(timer);retry.hidden=true
+const stop=()=>{active++;releaseMovie();retry.hidden=true
  video.onerror=video.onwaiting=video.onplaying=video.onpause=video.onloadedmetadata=null
  if(video.hasAttribute('src')){video.pause();video.removeAttribute('src');video.load()}}
 function play(i){
@@ -151,7 +211,7 @@ function play(i){
  direct.textContent=(photo?w('show'):w('fullFilm'))+' ↗'
  $('#now').textContent=tr(x.title)
  const number=photo&&x.photos?.length>1?(page+1)+' / '+x.photos.length:''
- $('#version').textContent=[x.post?(mode==='proof'?w('capture'):mode==='posted'?label(x):w(photo?'image':'original')):label(x),number].filter(Boolean).join('　·　')
+ $('#version').textContent=[x.post?(mode==='proof'?w('capture'):mode==='posted'?label(x):w(photo?'image':x.clip?'published':'original')):label(x),number].filter(Boolean).join('　·　')
  if(photo){
   full.alt=tr(x.title)+' '+number
   full.src=mode==='proof'?proof(x):x.post?frame(x):'assets/photo/'+x.photos[page]
@@ -186,9 +246,9 @@ function wGroup(){
  all('.filters button').forEach((b,i)=>b.onclick=()=>{filter=i;wGroup();all('.filters button')[i].focus({preventScroll:true})})
  const selection=cases.filter(x=>!filter||channel(x)===filter||(filter===3&&!x.photos)||(filter===4&&x.photos))
  $('#pairs').innerHTML=selection.map(x=>{
-  const title=tr(x.title),original=w(x.photos?'image':'original'),site=label(x)
-  const stamp=x.photos?'':'<i></i><span class="count">'+cuts[x.id][1]+'</span>'
-  const posted=x.photos?'':'<button class="text-link posted">'+w('platformCut')+'</button>'
+  const title=tr(x.title),original=w(x.photos?'image':x.clip?'published':'original'),site=label(x)
+  const stamp=x.photos?'':'<i></i><span class="count">'+(x.clip?x.time:cuts[x.id][1])+'</span>'
+  const posted=x.photos?'':x.clip?'<span class="role">'+w('shot')+'</span>':'<button class="text-link posted">'+w('platformCut')+'</button>'
   return '<article class="pair'+(x.photos?' still':'')+'" data-id="'+x.id+'"><div class="pair-meta"><h3>'+title+'</h3><span>'+date(x)+'</span></div>'+
    '<div class="duo"><button class="original" aria-haspopup="dialog" aria-label="'+original+' · '+title+'"><span>'+original+'</span><span class="visual"><img loading="lazy" src="'+frame(x)+'" alt="'+title+'">'+stamp+'</span></button>'+
    '<button class="proof" aria-haspopup="dialog" aria-label="'+site+' · '+w('capture')+'"><span>'+site+' · '+w('capture')+' ↗</span><span class="visual"><img loading="lazy" src="'+proof(x)+'" alt="'+title+' · '+site+'"></span></button></div>'+
@@ -197,9 +257,10 @@ function wGroup(){
  }).join('')
  all('.pair').forEach((a,i)=>{
   a.querySelector('.original').onclick=()=>openGroup(selection,selection[i])
+  if(!selection[i].photos)a.querySelector('.asset').onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openGroup(selection,selection[i])}}
   a.querySelector('.proof').onclick=()=>openGroup(selection,selection[i],'proof')
   const btn=a.querySelector('.posted')
-  if(btn)btn.onclick=()=>openGroup(selection.filter(x=>!x.photos),selection[i],'posted')
+  if(btn)btn.onclick=()=>openGroup(selection.filter(x=>!x.photos&&!x.clip),selection[i],'posted')
  })
 }
 function draw(){
@@ -213,7 +274,7 @@ function draw(){
  render('#terrace',tiago)
  render('#offers',air)
 }
-$('#watch').onclick=()=>openGroup([reel,...wFilms],reel)
+$('#watch').onclick=()=>openGroup([reel,...cases.filter(x=>x.time),...showcase],reel)
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
 $('#close').onclick=()=>dlg.close()
 dlg.onclose=()=>{stop();full.removeAttribute('src');from?.focus({preventScroll:true})}
