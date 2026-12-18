@@ -1,12 +1,565 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
+<link rel="icon" href="data:,"><meta name="portfolio-build" content="macau-fast-9">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090a09">
 <title>澳門酒店 · 影像作品</title>
-<link rel="preload" as="image" href="assets/photo/entrance.jpg">
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="reels.css?v=7">
-<script defer src="reels.js?v=7"></script>
+<link rel="preload" as="image" href="assets/lite/hero-entrance828.webp" type="image/webp" fetchpriority="high">
+<style>@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-300-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-300-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-400-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-500-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-500-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-600-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fonts/barlow-600-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-200-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-200-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-300-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-300-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-400-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-500-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-500-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-600-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("assets/fonts/noto-sans-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Noto Sans HK";
+  src: url("assets/fonts/noto-sans-hk.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+FF00-FFEF;
+}
+
+:root {
+  --stone: #f4f3ef;
+  --stone-deep: #eae8e1;
+  --obsidian: #090a09;
+  --charcoal: #111311;
+  --surface-dark: #171917;
+  --ink: #1c1f1c;
+  --ink-muted: #5e645e;
+  --ivory: #f5f4ef;
+  --ivory-muted: rgba(245, 244, 239, 0.72);
+  --line-light: rgba(28, 31, 28, 0.14);
+  --line-dark: rgba(245, 244, 239, 0.14);
+  --gutter: clamp(20px, 4vw, 64px);
+  --curve: cubic-bezier(.22, .61, .36, 1);
+  --container-max: 1400px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body.cinema-home {
+  margin: 0;
+  background: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--studio-type);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, figure, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+section[id] { scroll-margin-top: 84px; }
+
+.skip {
+  position: fixed;
+  top: -120px;
+  left: 20px;
+  z-index: 200;
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 12px 18px;
+  border-radius: 4px;
+}
+.skip:focus { top: 16px; }
+
+.eyebrow {
+  font-family: var(--studio-display);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 24px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  border: 1px solid transparent;
+  transition: transform .25s var(--curve), background .25s var(--curve), color .25s var(--curve), border-color .25s var(--curve), opacity .25s;
+}
+.pill-btn:hover { transform: translateY(-1px); }
+.pill-btn-ivory {
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
+.pill-btn-ivory:hover { background: #ffffff; }
+.pill-btn-glass {
+  background: rgba(15, 17, 15, 0.45);
+  color: var(--ivory);
+  border-color: rgba(245, 244, 239, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pill-btn-glass:hover {
+  background: rgba(245, 244, 239, 0.14);
+  border-color: var(--ivory);
+}
+.pill-btn-dark {
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+}
+.pill-btn-dark:hover { opacity: .88; }
+.pill-btn-outline-dark {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(28, 31, 28, 0.32);
+}
+.pill-btn-outline-dark:hover {
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity .2s;
+}
+.text-link:hover { opacity: .65; }
+
+/* ==========================================================================
+   Flush Transparent -> Frosted Header
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  color: var(--ivory);
+  background-color: transparent;
+  border-bottom: 1px solid rgba(245, 244, 239, 0.12);
+  transition: background-color .35s var(--curve), color .35s var(--curve), border-color .35s var(--curve), box-shadow .35s var(--curve);
+}
+.site-header.is-scrolled {
+  background-color: rgba(244, 243, 239, 0.94);
+  color: var(--ink);
+  border-bottom-color: rgba(28, 31, 28, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 6px 28px rgba(10, 12, 10, 0.08);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: filter .35s var(--curve);
+}
+.site-header.is-scrolled .brand img {
+  filter: none;
+}
+.brand strong {
+  font: 500 27px/1 var(--studio-display);
+  letter-spacing: .03em;
+}
+.brand strong span { font-weight: 200; }
+:root{
+--studio-type:Barlow,'Noto Sans HK','PingFang HK','Microsoft JhengHei',sans-serif;
+--studio-display:'Barlow Condensed','Noto Sans HK','PingFang HK','Microsoft JhengHei',sans-serif}
+:root:lang(zh-Hans){--studio-type:Barlow,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--studio-display:'Barlow Condensed','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+nav{margin-left:auto;display:flex;align-items:center;gap:16px}
+nav button,.filters button,.player button,.play{background:none;border:none;padding:0}
+nav button{opacity:.61;font-size:14px;padding:6px 0;border-bottom:1px solid transparent}
+nav button[aria-pressed=true],nav button:hover{opacity:1;border-color:currentColor}
+.hero{position:relative;isolation:isolate;min-height:clamp(600px,84svh,940px);display:flex;align-items:center;padding:112px var(--gutter) 64px}
+.art{z-index:-1;position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr .92fr .74fr;gap:2px;overflow:hidden}
+.art img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:50% 46%}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a09e3,#090a099a 32%,transparent 68%),linear-gradient(180deg,#090a09a1,transparent 25%,transparent 72%,#090a0970)}
+h1,h2,.brand,.line,.count{font-family:var(--studio-display)}
+.hero-copy{padding:0 2vw}.hero-copy .eyebrow{font-size:15px}
+h1{font-size:clamp(44px,5.25vw,92px);line-height:1.17;margin:24px 0 36px;letter-spacing:.015em;font-weight:350}
+.intro,.bar,.filters,.line{display:flex;align-items:center;gap:24px}
+i{display:inline-block;width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.collection{background:var(--stone);color:var(--ink);padding:clamp(56px,6vw,112px) var(--gutter) clamp(70px,9vw,150px)}
+.bar,#grid{max-width:var(--container-max);margin:auto}
+.bar{justify-content:space-between;margin-bottom:34px}
+h2{font-size:clamp(32px,3.2vw,56px);font-weight:360;line-height:1.35;margin-top:8px}
+.filters{gap:6px;flex-wrap:wrap}
+.filters button{border-radius:100px;border:1px solid var(--line-light);padding:7px 16px;font-size:14px}
+.filters button:hover,.filters button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:38px clamp(12px,1.5vw,25px)}
+.play{display:block;text-align:left;width:100%}
+.cover{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#262822;color:var(--ivory)}
+.cover img{height:100%;width:100%;object-fit:cover;transition:transform .6s var(--curve)}
+.play:hover img{transform:scale(1.04)}
+.cover:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#050604b8)}
+.cover i{position:absolute;bottom:19px;left:16px;z-index:1}
+.count{font-size:16px;position:absolute;right:16px;bottom:12px;z-index:1;letter-spacing:.04em}
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:15px 0 6px;color:var(--ink-muted)}
+.meta span+span:before{content:"/";margin:0 8px 0 2px;color:#a09f99}
+h3{font:470 clamp(16px,1.4vw,23px)/1.4 var(--studio-type)}
+article a{font-size:13px;margin-top:12px}
+dialog{color:var(--ivory);background:transparent;border:0;margin:auto;padding:0;width:min(100% - 24px,620px);max-width:100%;max-height:100dvh;overflow:hidden}
+dialog::backdrop{background:rgba(6,7,6,.96)}
+body:has(dialog[open]){overflow:hidden}
+.player video{display:block;width:100%;height:calc(100dvh - 148px);max-height:1070px;object-fit:contain}
+.line{height:66px;justify-content:space-between;gap:12px;font-size:17px}
+.line strong{font-weight:450}.line button{font-size:28px;padding:0 12px;min-width:46px;text-align:center}.line span{font-size:14px}
+@media(max-width:1020px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{grid-template-columns:repeat(3,1fr)}.art picture:nth-child(3){display:none}}
+@media(max-width:720px){
+.site-header{height:60px}.brand strong{font-size:22px}nav{gap:13px}.hero{min-height:clamp(540px,80svh,840px);align-items:flex-end;padding:96px var(--gutter) 42px}
+.hero-copy{padding:0}.hero-copy .eyebrow{font-size:12px}.art{grid-template-columns:1fr}.art picture:nth-child(1),.art picture:nth-child(4){display:none}.art img{object-position:50% 47%}
+.art:after{background:linear-gradient(#090a0999,transparent 25%,transparent 38%,#090a094a 53%,#090a09ed 96%)}
+h1{margin:14px 0 24px;font-size:clamp(38px,10.7vw,63px);font-weight:400}.intro{gap:18px}.intro button{font-size:13px;padding:9px 16px}
+.bar{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:22px}.filters button{padding:6px 13px;font-size:13px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}.meta{font-size:12px;gap:3px}.meta span+span:before{margin:0 5px 0 1px}.line{height:56px;font-size:15px}.player video{height:calc(100dvh - 124px)}.collection{padding-top:42px}}
+@media(max-width:370px){.brand strong{font-size:19px}.site-header{gap:8px}nav{gap:10px}.intro{gap:13px}.intro .pill-btn{padding:7px 12px}.filters button{padding:6px 11px}.meta{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.site-header:not(.is-scrolled){background:linear-gradient(#090a096e,#090a0908);text-shadow:0 1px 8px #0008}
+html {scroll-padding-top:76px}
+section[id]{scroll-margin-top:0}
+.jump{margin-left:auto;display:flex;gap:clamp(20px,3vw,50px);font-size:14px;align-items:center}
+.jump a{border-bottom:1px solid transparent;padding:5px 0;white-space:nowrap}
+.jump a:hover,.jump a[aria-current=location]{border-color:currentColor}
+nav{margin-left:1.35vw;border-left:1px solid #98988c66;padding-left:3.4vw}
+.wrap{max-width:var(--container-max);margin:0 auto}
+.tiles,#grid{
+ --space:clamp(12px,1.5vw,25px);
+ --cols:5;
+ display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:38px var(--space)
+}
+#grid{--cols:6}
+.night{background:var(--charcoal);color:var(--ivory)}
+.night .meta{color:var(--ivory-muted)}
+.feature{display:grid;grid-template-columns:1fr 2.65fr;gap:4vw}
+.feature .bar{margin:0;align-self:start}
+.feature h2{font-size:clamp(26px,2.55vw,45px)}
+#terrace{--cols:3}
+.cover img{min-width:0}
+#grid article,.tiles article{min-width:0}
+.cover .count{line-height:1.35}
+h3{font-size:clamp(16px,1.23vw,21px);text-wrap:balance}
+ .pair-meta{font-variant-numeric:tabular-nums}
+.line span{text-align:center}
+[hidden]{display:none!important}
+dialog.image-view{width:min(100% - 30px,1280px)}
+.player #full{width:100%;height:calc(100dvh - 148px);object-fit:contain;touch-action:pan-y pinch-zoom}
+.line strong{line-height:1.25}
+#air .text-link{flex-shrink:0}
+@media(max-width:1080px){
+ #grid{--cols:3}
+ #offers{--cols:3}
+ .feature{display:block}
+ .feature .bar{margin-bottom:34px}
+ .feature h2{font-size:clamp(32px,3.2vw,56px)}
+ .feature br{display:none}
+}
+@media(max-width:720px){
+ html{scroll-padding-top:96px}
+ .site-header{height:96px;flex-wrap:wrap;justify-content:space-between;align-content:center;row-gap:2px}
+ .site-header:not(.is-scrolled){background:linear-gradient(#090a0999,#090a0918)}
+ nav{margin-left:auto;padding:0;border:0}
+ .jump{width:100%;order:3;margin:0;gap:12px;font-size:13px;justify-content:space-between}
+ .jump a{padding:5px 1px}
+ #offers{--cols:2}
+ .tiles,#grid{row-gap:32px}
+ #terrace{--space:10px}
+ .feature .bar{margin-bottom:22px}
+ #terrace .cover i{left:10px;bottom:13px;border-width:5px 0 5px 8px}
+ #terrace .count{font-size:14px;right:9px;bottom:8px}
+ #terrace h3{font-size:15px}
+ .player #full{height:calc(100dvh - 124px)}
+ .line span{font-size:13px;line-height:1.4}
+ .feature h2,h2{font-size:clamp(23px,6.45vw,32px)}
+ #air .bar{gap:12px}
+ #air .text-link{font-size:12px}
+}
+/* Original work and the hotel's own posts */
+#pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px clamp(36px,4vw,68px)}
+.pair{min-width:0;border-top:1px solid var(--line-light);padding-top:20px}
+.pair-meta,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pair-meta h3{font-weight:490;font-size:clamp(17px,1.48vw,23px)}
+.pair-meta>span{font:400 14px var(--studio-display);color:var(--ink-muted);white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 2.1fr;gap:12px;margin:17px 0}
+.duo button,.actions button{border:0;padding:0;background:transparent;text-align:left}
+.duo button{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;cursor:zoom-in}
+.duo button>span:first-child{font-size:13px;color:var(--ink-muted)}
+.duo .visual{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;height:100%;background:#e5e4dd}
+.duo .visual img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;transition:transform .4s var(--curve),opacity .3s}
+.duo .original .visual{aspect-ratio:9/16;height:auto;flex:1 0 auto}
+.duo .original img{object-fit:cover}
+.duo .original:has(i){cursor:pointer}
+.duo .original:has(i) .visual:after{content:'';position:absolute;inset:66% 0 0;background:linear-gradient(transparent,#000b)}
+.duo .original i{position:absolute;left:14px;bottom:15px;z-index:1;color:var(--ivory)}
+.duo .count{color:var(--ivory);right:12px;bottom:11px;font-size:15px}
+.duo .proof .visual{background:white}
+.duo .proof:hover img{opacity:.87}
+.duo .original:hover img{transform:scale(1.035)}
+[data-id=morning] .original img,[data-id=suite-window] .original img{object-position:22% center}
+.actions{justify-content:flex-start;gap:18px}
+.actions .text-link{margin:0;font-size:13px;border-bottom:1px solid currentColor}
+.actions .platform{margin:0 0 0 auto;border-radius:60px;font-size:13px;padding:8px 16px;background:var(--ink);color:var(--ivory);white-space:nowrap}
+.actions .platform:hover{background:#3c463b}
+#works{padding-top:clamp(64px,7vw,98px)}
+#albums{--cols:4}
+#albums .cover{aspect-ratio:4/3}
+#albums .cover img{object-position:50% 42%}
+#albums [data-id=swim] img{object-position:50% 35%}
+#albums [data-id=cover] img{object-position:50% 25%}
+.caption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:20px;line-height:1.4}
+.caption a{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.caption span{color:var(--ivory-muted)}
+@media (min-width:721px) and (max-width:1099px){
+ #pairs{grid-template-columns:1fr;max-width:780px;margin:auto}
+ .jump{gap:18px}
+ #films>.wrap>.bar:first-child{flex-wrap:wrap;gap:18px}
+ .pair-meta h3{font-size:22px}
+ .duo{gap:20px}
+ .filters button{padding:6px 13px}
+ #albums{--cols:3}
+}
+@media(max-width:720px){
+ #pairs{grid-template-columns:1fr;gap:32px}
+ .jump{gap:7px}
+ .filters{gap:6px}
+ .filters button{font-size:13px;padding:5px 12px}
+ .pair{padding-top:16px}
+ .pair-meta>span{font-size:13px}
+ .pair-meta h3{font-size:17px;line-height:1.4}
+ .duo{gap:8px;margin:12px 0 16px}
+ .duo button>span:first-child{font-size:12px}
+ .duo .original i{left:8px;bottom:11px;border-width:5px 0 5px 8px}
+ .duo .count{font-size:13px;bottom:7px;right:7px}
+ .actions{gap:12px}
+ .actions .text-link,.actions .platform{font-size:12px}
+ .actions .platform{padding:8px 12px}
+ .caption{column-gap:10px;row-gap:3px}
+ .caption span{font-size:12px}
+ .caption a{font-size:13px}
+}
+@media(max-width:405px){
+ .filters button{padding:5px 8px;font-size:12px}
+ .actions{gap:10px;flex-wrap:wrap}
+ .actions .platform{padding:7px 10px}
+ .pair-meta{gap:8px;flex-wrap:wrap}
+ .pair-meta h3{font-size:16px}
+ .jump{font-size:12px}
+}
+@media(max-width:360px){
+ .filters{gap:4px}
+ .filters button{padding:5px 6px}
+ .actions{gap:7px}
+ .actions .platform,.actions .text-link{font-size:11px}
+}
+
+#works{border-top:1px solid var(--line-light);margin-top:clamp(44px,5vw,80px);padding-top:clamp(48px,5vw,80px)}
+#albums [data-id=wow] img{object-position:50% 57%}
+#photos{scroll-margin-top:30px}
+
+.pair.still .duo{grid-template-columns:1fr 1.82fr}
+.pair.still .original .visual{aspect-ratio:2/3}
+.pair.still .original img{object-fit:contain}
+.pair.still:is([data-id=wet],[data-id=morning],[data-id=suite-window]) .duo{grid-template-columns:1.15fr 1fr}
+.pair.still:is([data-id=wet],[data-id=morning],[data-id=suite-window]) .original .visual{aspect-ratio:1.37}
+.pair.still .visual{background:transparent}
+@media(max-width:720px){#albums{--cols:2}}
+@media(max-width:410px){
+ :lang(en) .duo button>span:first-child{min-height:2.75em;line-height:1.3;display:flex;align-items:flex-end}
+ .pair.still:is([data-id=wet],[data-id=morning],[data-id=suite-window]) .duo .visual{min-height:110px}
+}
+.player #retry{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);color:var(--ivory);border:1px solid currentColor;border-radius:30px;background:#121311;padding:12px 22px}
+@media(max-height:500px) and (orientation:landscape){dialog{width:min(100% - 26px,900px)}.player .line{height:44px}.player video,.player #full{height:calc(100dvh - 92px)}.player .caption{flex-direction:row;align-items:center;justify-content:center;gap:.8rem}}
+.actions .role{font-size:13px;color:var(--ink-muted)}
+@media(max-width:370px){.actions{gap:10px}.actions .role{font-size:12px}.actions .platform{padding:8px 10px}}
+#busy{position:absolute;pointer-events:none;top:50%;left:50%;width:34px;height:34px;border:3px solid #ffffff5e;border-top-color:#fff;border-radius:50%;filter:drop-shadow(0 1px 4px #0008);animation:buffer 1s linear infinite}
+@keyframes buffer{to{transform:translate(-50%,-50%) rotate(1turn)}from{transform:translate(-50%,-50%) rotate(0turn)}}
+
+.art picture{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}.art picture img{display:block}.art picture:nth-child(2){background:center 47% /cover no-repeat url("data:image/webp;base64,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")}
+
+@media(max-width:1020px){.art picture:nth-child(3){display:none}}
+@media(max-width:720px){.art picture:nth-child(1),.art picture:nth-child(4){display:none}}
+@media(max-width:720px){
+ :root:lang(zh-Hant){--studio-type:Barlow,"PingFang HK","PingFang TC",system-ui,sans-serif;--studio-display:"Barlow Condensed","PingFang HK","PingFang TC",system-ui,sans-serif}
+ :root:lang(zh-Hans){--studio-type:Barlow,"PingFang SC",system-ui,sans-serif;--studio-display:"Barlow Condensed","PingFang SC",system-ui,sans-serif}
+}
+</style>
 </head>
 <body class="cinema-home">
 <header class="site-header">
@@ -16,7 +569,7 @@
 </header>
 <main id="top">
 <section class="hero">
-<div class="art" aria-hidden="true"><img src="assets/photo/room.jpg" alt=""><img src="assets/photo/entrance.jpg" alt="" fetchpriority="high"><img src="assets/photo/ritual.jpg" alt=""><img src="assets/photo/toast.jpg" alt=""></div>
+<div class="art" aria-hidden="true"><picture><source media="(max-width:720px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="><source type="image/webp" srcset="assets/lite/hero-room830.webp"><img src="assets/photo/room.jpg" alt=""></picture><picture><source type="image/webp" srcset="assets/lite/hero-entrance828.webp"><img src="assets/photo/entrance.jpg" alt="" fetchpriority="high" width="1080" height="1920"></picture><picture><source media="(max-width:1020px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="><source type="image/webp" srcset="assets/lite/hero-ritual830.webp"><img src="assets/photo/ritual.jpg" alt=""></picture><picture><source media="(max-width:720px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="><source type="image/webp" srcset="assets/lite/hero-toast830.webp"><img src="assets/photo/toast.jpg" alt=""></picture></div>
 <div class="hero-copy">
 <div class="eyebrow">Social Showreel</div>
 <h1 data-copy="name">澳門新濠影滙<br>W 酒店</h1>
@@ -43,4 +596,326 @@
 <dialog aria-labelledby="now"><div class="player"><div class="line"><strong id="now"></strong><button id="close" aria-label="關閉">×</button></div>
 <video playsinline webkit-playsinline controls preload="none" hidden></video><span id="busy" role="status" aria-label="Loading" hidden></span><button hidden id="retry"></button><img id="full" alt="" hidden>
 <div class="line"><button id="prev">←</button><div class="caption"><span id="version" aria-live="polite"></span><a id="post" target="_blank" rel="noreferrer" hidden></a><a id="direct" target="_blank" rel="noreferrer"></a></div><button id="next">→</button></div></div></dialog>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const copy={
+ site:'澳門酒店 · 影像作品|澳门酒店 · 影像作品|Macau Hotel Stories',
+ name:'澳門新濠影滙<br>W 酒店|澳门新濠影汇<br>W 酒店|W Macau<br>Studio City',
+ films:'瀏覽作品|浏览作品|View work',watch:'播放精選|播放精选|Play reel',
+ retry:'重新播放|重新播放|Try again',
+ open:'查看原帖|查看原帖|View post',next:'下一項|下一项|Next',prev:'上一項|上一项|Previous',
+ close:'關閉|关闭|Close',back:'回到頂部|回到顶部|Back to top',
+ wShort:'W 社媒|W 社媒|W Social',worksShort:'W 影像|W 影像|W Gallery',tShort:'古堡酒店|古堡酒店|São Tiago',aShort:'澳門航空|澳门航空|Air Macau',
+ wFilms:'W 酒店 · 原作與發布|W 酒店 · 原作与发布|Originals & social posts',
+ published:'發布原片|发布原片|Published film',shot:'影片拍攝|影片拍摄|Cinematography',
+ original:'原版影片|原版影片|Original film',image:'攝影原作|摄影原作|Original photo',capture:'發布截圖|发布截图|Post screenshot',
+ goto:'前往|前往|View on',platformCut:'播放發布版|播放发布版|Play posted edit',
+ show:'查看大圖|查看大图|Open image',fullFilm:'完整影片|完整影片|Full film',
+ wPhotos:'W 酒店 · 影片與攝影|W 酒店 · 影片与摄影|Film & photography',
+ tiago:'澳門聖地牙哥<br>古堡酒店|澳门圣地牙哥<br>古堡酒店|Social films',
+ air:'澳門航空 · 酒店禮遇系列|澳门航空 · 酒店礼遇系列|Hotel & resort privileges',
+ photo:'張|张|photos',edited:'編輯於 |编辑于 |Edited ',
+}
+const platforms=['全部|全部|All','Instagram','小紅書|小红书|Rednote']
+const ig=post=>'https://www.instagram.com/wmacaustudiocity/'+post+'/'
+const red=post=>'https://www.xiaohongshu.com/explore/'+post
+const film=(id,title,time,label,cover=id+'.jpg',post='',date='')=>({id,title,time,label,cover,post,date})
+const story=(id,title,photos,post,date,edited=false)=>({id,title,photos,cover:photos[0]+'.jpg',post,date,edited})
+const reel=film('social','社媒精選|社媒精选|Showreel','00:19','W Macau – Studio City','entrance.jpg')
+const workshop='AWAY Spa · 擴香石工作坊|AWAY Spa · 扩香石工作坊|AWAY Spa · Scent workshop'
+const wFilms=[
+ film('spa-ig',workshop,'00:41','','entrance.jpg',ig('reel/DTsElQpE6uj'),'2026.01.19'),
+ film('spa',workshop,'00:41','','ritual.jpg',red('6973838a000000000a03cfe1'),'2026.01.23'),
+ film('champagne','香檳暢飲之夜|香槟畅饮之夜|Champagne night','00:14','',undefined,red('6836a115000000001101f2ba'),'2025.05.28'),
+ film('diva','嬅 · 高空粵菜午餐|嬅 · 高空粤菜午餐|DIVA · Cantonese lunch','00:32','',undefined,red('6814997e000000000e004d86'),'2025.05.02'),
+ film('breakfast','套房與觀景早餐|套房与观景早餐|Breakfast with a view','00:23','',undefined,red('6808c623000000001202fee2'),'2025.04.23'),
+ film('wow','Extreme WOW · 入住體驗|Extreme WOW · 入住体验|A stay in the Extreme WOW Suite','00:23','社媒製作版|社媒制作版|Social edit')
+]
+const stories=[
+ story('wet','年末假期 · 泳池|年末假期 · 泳池|Winter escape · Pool',['pool'],red('67371f78000000003c019012'),'2024.11.18',true),
+ story('read','年末假期 · 套房閱讀|年末假期 · 套房阅读|Winter escape · In the suite',['read'],red('67371f78000000003c019012'),'2024.11.18',true),
+ story('suite-window','年末假期 · 窗前早餐|年末假期 · 窗前早餐|Winter escape · By the window',['window'],red('67371f78000000003c019012'),'2024.11.18',true),
+ story('dining','餐廳 · 海鮮自助餐|餐厅 · 海鲜自助餐|Dining · Seafood buffet',['w-08'],red('660f6c51000000000401a733'),'2024.04.24',true),
+ story('morning','假日 · 窗邊晨光|假日 · 窗边晨光|Morning by the window',['window'],red('6817798c0000000021019687'),'2025.05.14',true),
+ story('robe','客房 · 浴袍細節|客房 · 浴袍细节|In the room · Bathrobe',['w-07'],ig('p/C5nfgANpaNP'),'2024.04.11'),
+ story('pour','早 C 晚 A · 咖啡時光|早 C 晚 A · 咖啡时光|Coffee by day, cocktails by night',['drip'],red('6523d6bb000000001e023269'),'2023.10.09'),
+ story('lounge','潮堂 · 酒廊|潮堂 · 酒廊|Living Room · Lounge',['w-19'],ig('p/Cx7p9PkSoLK'),'2023.10.03'),
+ story('coffee','冰滴咖啡 · 光影|冰滴咖啡 · 光影|Cold drip · Light and shadow',['w-20'],ig('p/Cxg977KAJgA'),'2023.09.23')
+]
+const added=[
+ ["w-175", "嬅 · 悅享滋味|嬅 · 悦享滋味|DIVA · Featured menu", "00:15", "67b9acfa000000002901f7bd", "2025.02.22"],
+ ["w-177", "Blind Tiger · 香檳海鮮塔|Blind Tiger · 香槟海鲜塔|Blind Tiger · Champagne & seafood", "00:18", "67aea7ba0000000029018f9d", "2025.02.14"],
+ ["w-180", "嬅 · 情人節晚餐|嬅 · 情人节晚餐|DIVA · Valentine’s dinner", "00:14", "67a56ab00000000029010fec", "2025.02.07"],
+ ["w-183", "津津 · 新春自助餐|津津 · 新春自助餐|Hawker Hawker · New Year buffet", "00:30", "6789ef0f0000000019015009", "2025.01.17"],
+ ["w-188", "嬅 · 新春團年宴|嬅 · 新春团年宴|DIVA · Reunion dinner", "00:32", "6784d432000000001703a490", "2025.01.13"],
+ ["w-195", "津津 · 節慶自助餐|津津 · 节庆自助餐|Hawker Hawker · Festive buffet", "00:22", "676512c1000000000b02241e", "2024.12.20"],
+ ["w-197", "聖誕 · 玩轉節日驚喜|圣诞 · 玩转节日惊喜|Christmas at W Macau", "01:17", "675bd58300000000010297f4", "2024.12.13"],
+ ["w-199", "嬅 · 冬日粵菜|嬅 · 冬日粤菜|DIVA · Winter flavours", "00:23", "6752d5d50000000006014f77", "2024.12.06"],
+ ["w-201", "Blind Tiger · 冬日特調|Blind Tiger · 冬日特调|Blind Tiger · Winter cocktails", "00:30", "67499aeb000000000202c01b", "2024.11.29"]
+].map(([id,title,time,post,date])=>({...film(id,title,time,'',undefined,red(post),date),clip:true}))
+const cases=[wFilms[0],added[0],wFilms[2],added[1],wFilms[3],added[2],wFilms[4],wFilms[1],...added.slice(3),...stories]
+const cuts={'spa-ig':['spa-cut','00:41'],spa:['spa-cut','00:41'],diva:['diva-cut','00:34'],breakfast:['breakfast-cut','00:25'],champagne:['champagne-cut','00:14']}
+const proofNames={wet:'pool',morning:'window'}
+const proof=x=>'assets/posts/'+(proofNames[x.id]||x.id)+'.jpg'
+const preview=url=>url.replace(/^assets\/(photo|posts)\//,'assets/lite/$1-').replace(/\.(jpg|webp)$/i,'.webp')
+const frame=x=>'assets/photo/'+x.cover
+const phone=new Set(['social','spa-cut','champagne-cut','suites','wow'])
+const repository='https://raw.githubusercontent.com/MAX-0289/hotel-portfolio/a6018a5834a05d85378fec05ec199dbca2bfc9b4/assets/'
+const locationFor=id=>phone.has(id)?'mobile':'film'
+function movie(id){
+ const dir=location.protocol==='file:'?'film':locationFor(id)
+ return 'assets/'+dir+'/'+id+'.mp4'
+}
+const source=x=>x.photos?frame(x):movie(cuts[x.id]?.[0]||x.id)
+const released=x=>movie(x.id)
+const showcase=[wFilms[5]]
+const sets={"suite": ["scene-16", "scene-17", "scene-18", "scene-19"], "room": ["w-03", "w-09", "w-10", "scene-26", "scene-43", "scene-45", "scene-48"], "living": ["w-02", "w-13", "w-18", "scene-20", "scene-24", "scene-28", "scene-41"], "dine": ["scene-37", "w-01", "scene-35", "scene-22", "w-04", "w-12", "w-11"], "sip": ["w-05", "w-14", "w-06", "scene-40", "scene-33", "scene-32", "w-16", "w-17", "w-15"], "swim": ["scene-12", "scene-13", "scene-15"], "cover": ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05", "scene-06"]}
+const albums=[
+ ['suite','Extreme WOW · 套房全景|Extreme WOW · 套房全景|Extreme WOW Suite','空間攝影|空间摄影|Interiors'],
+ ['room','客房與陳設|客房与陈设|Inside the room','空間攝影|空间摄影|Interiors'],
+ ['living','潮堂與光影|潮堂与光影|Living Room · Light and shadow','空間攝影|空间摄影|Interiors'],
+ ['dine','餐廳與餐桌|餐厅与餐桌|Dining rooms & tables','餐飲攝影|餐饮摄影|Dining'],
+ ['sip','酒水與迷你吧|酒水与迷你吧|Drinks & minibar','餐飲攝影|餐饮摄影|Dining'],
+ ['swim','泳池與度假時光|泳池与度假时光|Poolside moments','人物攝影|人物摄影|Portraits'],
+ ['cover','嬅與津津 · 餐桌人像|嬅与津津 · 餐桌人像|DIVA & Hawker Hawker · Portraits','餐飲攝影|餐饮摄影|Dining'],
+].map(([id,title,label])=>{
+ const photos=sets[id].map(k=>k+'.jpg')
+ return {id,title,label,photos,cover:photos[0]}
+})
+const feed='信息流短片|信息流短片|Social film'
+const tiago=[
+ film('garden','濠江暮色|濠江暮色|Dusk over the harbour','00:26',feed),
+ film('stay','古堡露台午餐|古堡露台午餐|Lunch on the terrace','00:55',feed),
+ film('suites','手工薄餅出爐|手工披萨出炉|Pizza from the oven','02:05',feed)
+]
+const stay='住宿禮遇|住宿礼遇|Stay', dining='餐飲禮遇|餐饮礼遇|Dining', privileges='登機牌禮遇|登机牌礼遇|Boarding pass privileges'
+const air=[
+ ['airmacau-andaz','澳門安達仕酒店|澳门安达仕酒店|Andaz Macau','00:43',stay],
+ ['mandarin','澳門文華東方酒店|澳门文华东方酒店|Mandarin Oriental, Macau','00:26',privileges],
+ ['airmacau-buffet','上葡京 · 自助山|上葡京 · 自助山|Grand Lisboa Palace · The Grand Buffet','00:47',dining],
+ ['airmacau-mgm','美高梅 · 餐飲|美高梅 · 餐饮|MGM · Restaurants','00:41',dining],
+ ['airmacau-lisboeta','澳門葡京人 · 餐飲|澳门葡京人 · 餐饮|Lisboeta Macau · Restaurants','00:47',dining],
+ ['airmacau-cod','新濠天地|新濠天地|City of Dreams','00:50',privileges],
+ ['airmacau-galaxy','澳門銀河|澳门银河|Galaxy Macau','00:42',privileges],
+ ['studio','新濠影滙 · 水上樂園|新濠影汇 · 水上乐园|Studio City · Water Park','00:45','親子遊|亲子游|Family travel'],
+ ['sands','澳門金沙度假區 · 2024|澳门金沙度假区 · 2024|Sands Resorts Macao · 2024','00:50',privileges],
+ ['fest','美高梅啤酒節|美高梅啤酒节|MGM Oktoberfest','00:45','節慶活動|节庆活动|Festival'],
+ ['galaxy25','澳門銀河 · 2025|澳门银河 · 2025|Galaxy Macau · 2025','01:03',privileges],
+ ['mgm25','美高梅 · 2025|美高梅 · 2025|MGM · 2025','00:37',privileges],
+ ['lisboeta24','澳門葡京人 · 2024|澳门葡京人 · 2024|Lisboeta Macau · 2024','00:58',privileges],
+ ['galaxy24','澳門銀河 · 2024|澳门银河 · 2024|Galaxy Macau · 2024','01:08',privileges],
+ ['mgm24','美高梅 · 2024|美高梅 · 2024|MGM · 2024','00:29',privileges]
+].map(([id,title,time,label])=>film(id,title,time,label,id.startsWith('airmacau-')?id+'-poster.webp':undefined))
+let lang=0,filter=0,cur=0,queue=[],from
+const tr=t=>t.split('|')[lang]||t, w=k=>tr(copy[k])
+const channel=x=>!x.post?0:x.post.includes('instagram.com')?1:2
+const label=x=>tr(channel(x)?platforms[channel(x)]:x.label)
+const date=x=>x.date?(x.edited?w('edited'):'')+x.date:''
+const dlg=$('dialog'),video=$('video'),full=$('#full')
+const retry=$('#retry'),busy=$('#busy')
+let timer,active=0,mediaBlob,download
+function releaseMovie(){
+ clearTimeout(timer)
+ busy.hidden=true
+ if(download){download.abort();download=null}
+ if(mediaBlob){URL.revokeObjectURL(mediaBlob);mediaBlob=null}
+}
+function startMovie(url){
+ const key=++active
+ releaseMovie()
+ const filename=url.split('/').pop(),id=filename.slice(0,-4)
+ // Native range requests first. Download a full blob only as a compatibility fallback.
+ const backup=repository+locationFor(id)+'/'+filename
+ const choices=location.protocol==='file:'?[url]:[url,url,backup]
+ let index=0,resume=0
+ const cancel=()=>clearTimeout(timer)
+ async function start(){
+  cancel()
+  if(download){download.abort();download=null}
+  const n=index++
+  const valid=()=>key===active&&n===index-1
+  retry.hidden=true
+  function fallback(){
+   if(!valid())return
+   cancel()
+   resume=video.currentTime||resume
+   if(index<choices.length){start();return}
+   video.onerror=video.onwaiting=null
+   busy.hidden=true
+   retry.hidden=false
+   retry.textContent=w('retry')
+   retry.onclick=()=>startMovie(url)
+  }
+  function watch(){cancel();timer=setTimeout(()=>{if(video.readyState<3&&(!video.paused||!video.currentTime))fallback()},8500)}
+  let src=choices[n]
+  busy.hidden=false
+  if((n>0&&src===url)||src.startsWith(repository)){
+   // Some mobile players require byte ranges. A complete local blob is seekable.
+   video.onerror=video.onwaiting=video.onplaying=video.onpause=video.onloadedmetadata=null
+   download=new AbortController()
+   const abort=download
+   timer=setTimeout(()=>abort.abort(),35000)
+   try{
+    const r=await fetch(src,{signal:abort.signal})
+    if(!r.ok||(!src.startsWith(repository)&&!r.headers.get('content-type')?.startsWith('video/')))throw Error('media')
+    const raw=await r.blob()
+    if((await raw.slice(4,8).text())!=='ftyp')throw Error('mp4')
+    const data=raw.slice(0,raw.size,'video/mp4')
+    if(!valid())return
+    src=mediaBlob=URL.createObjectURL(data)
+    cancel()
+   }catch{fallback();return}
+  }
+  if(!valid())return
+  video.onerror=fallback
+  video.onwaiting=watch
+  video.onplaying=video.onpause=()=>{cancel();busy.hidden=true}
+  video.onloadedmetadata=()=>{if(resume>0&&video.duration>resume)video.currentTime=resume}
+  $('#direct').href=src.startsWith('blob:')?src:choices[n]
+  video.dataset.file=filename
+  video.src=src
+  watch()
+  video.play().catch(err=>{
+   if(!valid()||err.name==='AbortError')return
+   if(err.name!=='NotAllowedError'){fallback();return}
+   cancel()
+   busy.hidden=true
+   retry.hidden=false
+   retry.textContent=w('retry')
+   retry.onclick=()=>{retry.hidden=true;video.play().catch(fallback)}
+  })
+ }
+ start()
+}
+const stop=()=>{active++;releaseMovie();retry.hidden=true
+ video.onerror=video.onwaiting=video.onplaying=video.onpause=video.onloadedmetadata=null
+ if(video.hasAttribute('src')){video.pause();video.removeAttribute('src');video.load()}}
+function play(i){
+ cur=i
+ const {item:x,page,mode}=queue[i]
+ stop()
+ const photo=!!x.photos||mode==='proof'
+ video.hidden=photo
+ full.hidden=!photo
+ dlg.classList.toggle('image-view',photo)
+ const link=$('#post')
+ link.hidden=!x.post
+ if(x.post){link.href=x.post;link.textContent=w('goto')+' '+label(x)+' ↗'}
+ const direct=$('#direct')
+ direct.textContent=(photo?w('show'):w('fullFilm'))+' ↗'
+ $('#now').textContent=tr(x.title)
+ const number=photo&&x.photos?.length>1?(page+1)+' / '+x.photos.length:''
+ $('#version').textContent=[x.post?(mode==='proof'?w('capture'):mode==='posted'?label(x):w(photo?'image':x.clip?'published':'original')):label(x),number].filter(Boolean).join('　·　')
+ if(photo){
+  full.alt=tr(x.title)+' '+number
+  full.src=mode==='proof'?proof(x):x.post?frame(x):'assets/photo/'+x.photos[page]
+  direct.href=full.src
+ }else{
+  full.removeAttribute('src')
+  video.poster=x.id==='social' ? document.querySelector('.art picture:nth-child(2) img').currentSrc : preview(frame(x))
+  video.setAttribute('aria-label',tr(x.title))
+ }
+ if(!dlg.open){from=document.activeElement;dlg.showModal()}
+ for(let b of [$('#next'),$('#prev')])b.style.visibility=queue.length<2?'hidden':'visible'
+ if(!photo)startMovie(mode==='posted'?released(x):source(x))
+}
+function openGroup(items,selected,mode='source'){
+ queue=items.flatMap(item=>(item.photos||[null]).map((_,page)=>({item,page,mode})))
+ play(queue.findIndex(entry=>entry.item===selected))
+}
+function move(d){play((cur+d+queue.length)%queue.length)}
+// Request thumbnails only near the viewport. Open originals on demand.
+const previews = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  const im=entry.target
+  previews.unobserve(im)
+  if(im.isConnected)im.src=im.dataset.lite
+ }
+},{rootMargin:'260px 0px'}) : null
+function activate(parent){
+ parent.querySelectorAll('img[data-lite]').forEach(im=>{
+  if(previews)previews.observe(im)
+  else im.src=im.dataset.lite
+ })
+}
+function resetImages(parent){
+ if(previews)parent.querySelectorAll('img[data-lite]').forEach(im=>previews.unobserve(im))
+}
+document.addEventListener('error',e=>{
+ const im=e.target
+ if(!im.matches?.('img[data-lite]')||im.dataset.recovered)return
+ im.dataset.recovered='1'
+ im.src=im.dataset.lite.replace('assets/lite/photo-','assets/photo/').replace('assets/lite/posts-','assets/posts/').replace(/(-poster)?\.webp$/,(s,p)=>p?s:'.jpg')
+},true)
+function render(target,items){
+ const parent=$(target)
+ resetImages(parent)
+ parent.innerHTML=items.map(x=>{
+  const n=x.photos?.length
+  const count=n?(n>1?n+' '+w('photo'):''):x.time
+  const link=x.post?'<a class="text-link" href="'+x.post+'" rel="noreferrer" target="_blank" aria-label="'+w('open')+' · '+tr(x.title)+' · '+label(x)+'">'+w('open')+' ↗</a>':''
+  return '<article data-id="'+x.id+'"><button class="play" aria-haspopup="dialog"><span class="cover"><img loading="lazy" decoding="async" fetchpriority="low" alt="" src="'+preview(frame(x))+'">'+(n?'':'<i></i>')+(count?'<span class="count">'+count+'</span>':'')+'</span><span class="meta"><span>'+label(x)+'</span>'+(date(x)?'<span>'+date(x)+'</span>':'')+'</span><h3>'+tr(x.title)+'</h3></button>'+link+'</article>'
+ }).join('')
+ activate(parent)
+ parent.querySelectorAll('.play').forEach((b,j)=>b.onclick=()=>openGroup(items.filter(x=>!!x.photos===!!items[j].photos),items[j]))
+}
+const filters=platforms.concat(['短片|短片|Films','圖文|图文|Photos'])
+function wGroup(){
+ $('.filters').innerHTML=filters.map((t,i)=>'<button aria-pressed="'+(i===filter)+'">'+tr(t)+'</button>').join('')
+ all('.filters button').forEach((b,i)=>b.onclick=()=>{filter=i;wGroup();all('.filters button')[i].focus({preventScroll:true})})
+ const selection=cases.filter(x=>!filter||channel(x)===filter||(filter===3&&!x.photos)||(filter===4&&x.photos))
+ resetImages($('#pairs'))
+ $('#pairs').innerHTML=selection.map(x=>{
+  const title=tr(x.title),original=w(x.photos?'image':x.clip?'published':'original'),site=label(x)
+  const stamp=x.photos?'':'<i></i><span class="count">'+(x.clip?x.time:cuts[x.id][1])+'</span>'
+  const posted=x.photos?'':x.clip?'<span class="role">'+w('shot')+'</span>':'<button class="text-link posted">'+w('platformCut')+'</button>'
+  return '<article class="pair'+(x.photos?' still':'')+'" data-id="'+x.id+'"><div class="pair-meta"><h3>'+title+'</h3><span>'+date(x)+'</span></div>'+
+   '<div class="duo"><button class="original" aria-haspopup="dialog" aria-label="'+original+' · '+title+'"><span>'+original+'</span><span class="visual"><img loading="lazy" decoding="async" fetchpriority="low" data-lite="'+preview(frame(x))+'" alt="'+title+'">'+stamp+'</span></button>'+
+   '<button class="proof" aria-haspopup="dialog" aria-label="'+site+' · '+w('capture')+'"><span>'+site+' · '+w('capture')+' ↗</span><span class="visual"><img loading="lazy" decoding="async" fetchpriority="low" data-lite="'+preview(proof(x))+'" alt="'+title+' · '+site+'"></span></button></div>'+
+   '<div class="actions"><a class="text-link asset" target="_blank" rel="noreferrer" href="'+source(x)+'">'+w(x.photos?'show':'fullFilm')+' ↗</a>'+posted+
+   '<a class="platform" href="'+x.post+'" target="_blank" rel="noreferrer">'+w('goto')+' '+site+' ↗</a></div></article>'
+ }).join('')
+ activate($('#pairs'))
+ all('.pair').forEach((a,i)=>{
+  a.querySelector('.original').onclick=()=>openGroup(selection,selection[i])
+  if(!selection[i].photos)a.querySelector('.asset').onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openGroup(selection,selection[i])}}
+  a.querySelector('.proof').onclick=()=>openGroup(selection,selection[i],'proof')
+  const btn=a.querySelector('.posted')
+  if(btn)btn.onclick=()=>openGroup(selection.filter(x=>!x.photos&&!x.clip),selection[i],'posted')
+ })
+}
+function draw(){
+ document.documentElement.lang=['zh-Hant','zh-Hans','en'][lang]
+ document.title=w('site')
+ all('[data-copy]').forEach(el=>el.innerHTML=w(el.dataset.copy))
+ all('nav button').forEach((b,i)=>{b.setAttribute('aria-pressed',lang===i);b.onclick=()=>{lang=i;draw()}})
+ for(let k of ['close','prev','next'])$('#'+k).setAttribute('aria-label',w(k))
+ wGroup()
+ render('#albums',showcase.concat(albums))
+ render('#terrace',tiago)
+ render('#offers',air)
+}
+$('#watch').onclick=()=>openGroup([reel,...cases.filter(x=>x.time),...showcase],reel)
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
+$('#close').onclick=()=>dlg.close()
+dlg.onclose=()=>{stop();full.removeAttribute('src');from?.focus({preventScroll:true})}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+dlg.onkeydown=e=>{if(e.target!==video&&queue.length>1){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}
+let touch
+full.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
+full.ontouchend=e=>{
+ if(!touch||e.touches.length)return
+ const d=e.changedTouches[0].clientX-touch.clientX
+ if(Math.abs(d)>50&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-touch.clientY))move(d<0?1:-1)
+ touch=null
+}
+function head(){
+ $('.site-header').classList.toggle('is-scrolled',scrollY>35)
+ const current=['#air','#tiago','#works','#films'].find(id=>$(id).getBoundingClientRect().top<innerHeight*.38)
+ all('.jump a').forEach(a=>a.setAttribute('aria-current',a.hash===current?'location':'false'))
+}
+addEventListener('scroll',head,{passive:true});draw();head()
+
+</script>
 </body></html>

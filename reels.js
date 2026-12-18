@@ -59,11 +59,10 @@ const cases=[wFilms[0],added[0],wFilms[2],added[1],wFilms[3],added[2],wFilms[4],
 const cuts={'spa-ig':['spa-cut','00:41'],spa:['spa-cut','00:41'],diva:['diva-cut','00:34'],breakfast:['breakfast-cut','00:25'],champagne:['champagne-cut','00:14']}
 const proofNames={wet:'pool',morning:'window'}
 const proof=x=>'assets/posts/'+(proofNames[x.id]||x.id)+'.jpg'
+const preview=url=>url.replace(/^assets\/(photo|posts)\//,'assets/lite/$1-').replace(/\.(jpg|webp)$/i,'.webp')
 const frame=x=>'assets/photo/'+x.cover
 const phone=new Set(['social','spa-cut','champagne-cut','suites','wow'])
-const alternateOrigin='https://macau-hotel-stories.circlet-skyline-8f.chatgpt.site'
-const remoteFiles=new Set(['galaxy24','galaxy25','lisboeta24','sands','studio','fest'])
-const repository='https://raw.githubusercontent.com/MAX-0289/hotel-portfolio/c1daa81934e8f9e407d14c4e308d8a3ff8625916/assets/film/'
+const repository='https://raw.githubusercontent.com/MAX-0289/hotel-portfolio/a6018a5834a05d85378fec05ec199dbca2bfc9b4/assets/'
 const locationFor=id=>phone.has(id)?'mobile':'film'
 function movie(id){
  const dir=location.protocol==='file:'?'film':locationFor(id)
@@ -127,12 +126,9 @@ function startMovie(url){
  const key=++active
  releaseMovie()
  const filename=url.split('/').pop(),id=filename.slice(0,-4)
- const fromRepo=url.startsWith(repository)
- const alternate=fromRepo||url.startsWith('assets/stream/')?
-  'https://max-0289.github.io/hotel-portfolio/assets/'+locationFor(id)+'/'+filename:
-  (remoteFiles.has(id)?repository:alternateOrigin+'/assets/stream/')+filename
- const bufferFirst=fromRepo||url.startsWith('assets/stream/')&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
- const choices=location.protocol==='file:'?[url]:fromRepo?[url,alternate,url]:[url,url,alternate]
+ // Native range requests first. Download a full blob only as a compatibility fallback.
+ const backup=repository+locationFor(id)+'/'+filename
+ const choices=location.protocol==='file:'?[url]:[url,url,backup]
  let index=0,resume=0
  const cancel=()=>clearTimeout(timer)
  async function start(){
@@ -152,10 +148,10 @@ function startMovie(url){
    retry.textContent=w('retry')
    retry.onclick=()=>startMovie(url)
   }
-  function watch(){cancel();timer=setTimeout(()=>{if(!video.paused&&video.readyState<3)fallback()},16000)}
+  function watch(){cancel();timer=setTimeout(()=>{if(video.readyState<3&&(!video.paused||!video.currentTime))fallback()},8500)}
   let src=choices[n]
   busy.hidden=false
-  if(n===(bufferFirst?0:1)||src.startsWith(repository)){
+  if((n>0&&src===url)||src.startsWith(repository)){
    // Some mobile players require byte ranges. A complete local blob is seekable.
    video.onerror=video.onwaiting=video.onplaying=video.onpause=video.onloadedmetadata=null
    download=new AbortController()
@@ -218,7 +214,7 @@ function play(i){
   direct.href=full.src
  }else{
   full.removeAttribute('src')
-  video.poster='assets/photo/'+x.cover
+  video.poster=x.id==='social' ? document.querySelector('.art picture:nth-child(2) img').currentSrc : preview(frame(x))
   video.setAttribute('aria-label',tr(x.title))
  }
  if(!dlg.open){from=document.activeElement;dlg.showModal()}
@@ -230,14 +226,39 @@ function openGroup(items,selected,mode='source'){
  play(queue.findIndex(entry=>entry.item===selected))
 }
 function move(d){play((cur+d+queue.length)%queue.length)}
+// Request thumbnails only near the viewport. Open originals on demand.
+const previews = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  const im=entry.target
+  previews.unobserve(im)
+  if(im.isConnected)im.src=im.dataset.lite
+ }
+},{rootMargin:'260px 0px'}) : null
+function activate(parent){
+ parent.querySelectorAll('img[data-lite]').forEach(im=>{
+  if(previews)previews.observe(im)
+  else im.src=im.dataset.lite
+ })
+}
+function resetImages(parent){
+ if(previews)parent.querySelectorAll('img[data-lite]').forEach(im=>previews.unobserve(im))
+}
+document.addEventListener('error',e=>{
+ const im=e.target
+ if(!im.matches?.('img[data-lite]')||im.dataset.recovered)return
+ im.dataset.recovered='1'
+ im.src=im.dataset.lite.replace('assets/lite/photo-','assets/photo/').replace('assets/lite/posts-','assets/posts/').replace(/(-poster)?\.webp$/,(s,p)=>p?s:'.jpg')
+},true)
 function render(target,items){
  const parent=$(target)
+ resetImages(parent)
  parent.innerHTML=items.map(x=>{
   const n=x.photos?.length
   const count=n?(n>1?n+' '+w('photo'):''):x.time
   const link=x.post?'<a class="text-link" href="'+x.post+'" rel="noreferrer" target="_blank" aria-label="'+w('open')+' · '+tr(x.title)+' · '+label(x)+'">'+w('open')+' ↗</a>':''
-  return '<article data-id="'+x.id+'"><button class="play" aria-haspopup="dialog"><span class="cover"><img loading="lazy" alt="" src="assets/photo/'+x.cover+'">'+(n?'':'<i></i>')+(count?'<span class="count">'+count+'</span>':'')+'</span><span class="meta"><span>'+label(x)+'</span>'+(date(x)?'<span>'+date(x)+'</span>':'')+'</span><h3>'+tr(x.title)+'</h3></button>'+link+'</article>'
+  return '<article data-id="'+x.id+'"><button class="play" aria-haspopup="dialog"><span class="cover"><img loading="lazy" decoding="async" fetchpriority="low" alt="" src="'+preview(frame(x))+'">'+(n?'':'<i></i>')+(count?'<span class="count">'+count+'</span>':'')+'</span><span class="meta"><span>'+label(x)+'</span>'+(date(x)?'<span>'+date(x)+'</span>':'')+'</span><h3>'+tr(x.title)+'</h3></button>'+link+'</article>'
  }).join('')
+ activate(parent)
  parent.querySelectorAll('.play').forEach((b,j)=>b.onclick=()=>openGroup(items.filter(x=>!!x.photos===!!items[j].photos),items[j]))
 }
 const filters=platforms.concat(['短片|短片|Films','圖文|图文|Photos'])
@@ -245,16 +266,18 @@ function wGroup(){
  $('.filters').innerHTML=filters.map((t,i)=>'<button aria-pressed="'+(i===filter)+'">'+tr(t)+'</button>').join('')
  all('.filters button').forEach((b,i)=>b.onclick=()=>{filter=i;wGroup();all('.filters button')[i].focus({preventScroll:true})})
  const selection=cases.filter(x=>!filter||channel(x)===filter||(filter===3&&!x.photos)||(filter===4&&x.photos))
+ resetImages($('#pairs'))
  $('#pairs').innerHTML=selection.map(x=>{
   const title=tr(x.title),original=w(x.photos?'image':x.clip?'published':'original'),site=label(x)
   const stamp=x.photos?'':'<i></i><span class="count">'+(x.clip?x.time:cuts[x.id][1])+'</span>'
   const posted=x.photos?'':x.clip?'<span class="role">'+w('shot')+'</span>':'<button class="text-link posted">'+w('platformCut')+'</button>'
   return '<article class="pair'+(x.photos?' still':'')+'" data-id="'+x.id+'"><div class="pair-meta"><h3>'+title+'</h3><span>'+date(x)+'</span></div>'+
-   '<div class="duo"><button class="original" aria-haspopup="dialog" aria-label="'+original+' · '+title+'"><span>'+original+'</span><span class="visual"><img loading="lazy" src="'+frame(x)+'" alt="'+title+'">'+stamp+'</span></button>'+
-   '<button class="proof" aria-haspopup="dialog" aria-label="'+site+' · '+w('capture')+'"><span>'+site+' · '+w('capture')+' ↗</span><span class="visual"><img loading="lazy" src="'+proof(x)+'" alt="'+title+' · '+site+'"></span></button></div>'+
+   '<div class="duo"><button class="original" aria-haspopup="dialog" aria-label="'+original+' · '+title+'"><span>'+original+'</span><span class="visual"><img loading="lazy" decoding="async" fetchpriority="low" data-lite="'+preview(frame(x))+'" alt="'+title+'">'+stamp+'</span></button>'+
+   '<button class="proof" aria-haspopup="dialog" aria-label="'+site+' · '+w('capture')+'"><span>'+site+' · '+w('capture')+' ↗</span><span class="visual"><img loading="lazy" decoding="async" fetchpriority="low" data-lite="'+preview(proof(x))+'" alt="'+title+' · '+site+'"></span></button></div>'+
    '<div class="actions"><a class="text-link asset" target="_blank" rel="noreferrer" href="'+source(x)+'">'+w(x.photos?'show':'fullFilm')+' ↗</a>'+posted+
    '<a class="platform" href="'+x.post+'" target="_blank" rel="noreferrer">'+w('goto')+' '+site+' ↗</a></div></article>'
  }).join('')
+ activate($('#pairs'))
  all('.pair').forEach((a,i)=>{
   a.querySelector('.original').onclick=()=>openGroup(selection,selection[i])
   if(!selection[i].photos)a.querySelector('.asset').onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();openGroup(selection,selection[i])}}
