@@ -2,7 +2,6 @@
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
 const copy={
  site:'酒店影像案例|酒店影像案例|Hotel Portfolio',
- name:'澳門新濠影滙<br>W 酒店|澳门新濠影汇<br>W 酒店|W Macau<br>Studio City',
  films:'瀏覽作品|浏览作品|View work',watch:'播放精選|播放精选|Play reel',
  retry:'重新播放|重新播放|Try again',
  open:'查看原帖|查看原帖|View post',next:'下一項|下一项|Next',prev:'上一項|上一项|Previous',
@@ -214,7 +213,7 @@ function play(i){
   direct.href=full.src
  }else{
   full.removeAttribute('src')
-  video.poster=x.id==='social' ? document.querySelector('.art picture:nth-child(2) img').currentSrc : preview(frame(x))
+  video.poster=x.id==='social' ? document.querySelector('.hero .art img').currentSrc : preview(frame(x))
   video.setAttribute('aria-label',tr(x.title))
  }
  if(!dlg.open){from=document.activeElement;dlg.showModal()}
